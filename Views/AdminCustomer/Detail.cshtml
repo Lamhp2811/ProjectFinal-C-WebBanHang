@@ -1,0 +1,38 @@
+﻿@model WebShop.Models.Customer
+
+<h2>Chi tiết khách hàng</h2>
+
+<p>
+    <strong>Họ tên:</strong> @Model.FullName <br />
+    <strong>Email:</strong> @Model.Email <br />
+    <strong>SĐT:</strong> @Model.Phone <br />
+    <strong>Vai trò:</strong> @Model.Role <br />
+    <strong>Trạng thái:</strong>
+    @(Model.IsActive ? "Hoạt động" : "Bị khoá")
+</p>
+
+<h4>Đơn hàng đã mua</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Ngày</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model.Orders)
+        {
+            <tr>
+                <td>#@o.OrderId</td>
+                <td>@o.OrderDate?.ToString("dd/MM/yyyy")</td>
+                <td>@o.Total.ToString("N0") đ</td>
+                <td>@o.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/AdminCustomer/Index" class="btn btn-secondary">Quay lại</a>

@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebShop</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebShop.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+@{
+    var customerId = Context.Session.GetInt32("CustomerId");
+    var customerName = Context.Session.GetString("CustomerName");
+    var role = Context.Session.GetString("Role");
+}
+
+<header>
+    <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+
+            <!-- LOGO -->
+            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                WebShop
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+
+                <!-- ================= LEFT MENU ================= -->
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">
+                            Privacy
+                        </a>
+                    </li>
+
+                    @if (customerId != null)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Cart" asp-action="Index">
+                                🛒 Giỏ hàng
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="OrderHistory" asp-action="Index">
+                                🧾 Lịch sử mua hàng
+                            </a>
+                        </li>
+                    }
+
+                    @if (customerId != null && role == "Admin")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-danger fw-bold"
+                               asp-controller="Admin"
+                               asp-action="Dashboard">
+                                ⚙ Admin Dashboard
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                <!-- ================= RIGHT MENU ================= -->
+                <ul class="navbar-nav ms-auto align-items-center">
+
+                    @if (customerId != null)
+                    {
+                        <li class="nav-item me-2">
+                            <span class="nav-link text-success fw-semibold">
+                                👋 Xin chào, @customerName
+                            </span>
+                        </li>
+
+                        <li class="nav-item me-2">
+                            <a class="nav-link text-dark"
+                               asp-controller="Profile"
+                               asp-action="Index">
+                                👤 Tài khoản
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-outline-danger btn-sm"
+                               asp-controller="Customer"
+                               asp-action="Logout">
+                                Đăng xuất
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Customer"
+                               asp-action="Login">
+                                Đăng nhập
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Customer"
+                               asp-action="Register">
+                                Đăng ký
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="border-top footer text-muted mt-4">
+    <div class="container">
+        &copy; 2025 - WebShop -
+        <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

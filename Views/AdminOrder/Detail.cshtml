@@ -1,0 +1,52 @@
+﻿@model List<WebShop.Models.OrderItem>
+
+@{
+    var order = ViewBag.Order as WebShop.Models.Order;
+}
+
+<h2>Đơn hàng #@order!.OrderId</h2>
+
+<p>
+    <strong>Khách:</strong> @order.Customer.FullName <br />
+    <strong>Ngày:</strong> @(order.OrderDate?.ToString("dd/MM/yyyy HH:mm") ?? "") <br />
+    <strong>Tổng:</strong> @order.Total.ToString("N0") đ
+</p>
+
+<form method="post" action="/AdminOrder/UpdateStatus">
+    <input type="hidden" name="orderId" value="@order.OrderId" />
+    <select name="status" class="form-select w-25 d-inline">
+        @foreach (var s in new[] { "Pending", "Confirmed", "Shipping", "Completed", "Cancelled" })
+        {
+            <option value="@s" selected="@(order.Status == s)">
+                @s
+            </option>
+        }
+    </select>
+    <button class="btn btn-success btn-sm">Cập nhật</button>
+</form>
+
+<hr />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Tổng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var i in Model)
+        {
+            <tr>
+                <td>@i.Product.ProductName</td>
+                <td>@i.Price.ToString("N0") đ</td>
+                <td>@i.Quantity</td>
+                <td>@((i.Price * i.Quantity).ToString("N0")) đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/AdminOrder/Index" class="btn btn-secondary">Quay lại</a>

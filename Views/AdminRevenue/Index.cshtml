@@ -1,0 +1,54 @@
+﻿@model List<WebShop.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý doanh thu";
+}
+
+<h2 class="mb-4">Quản lý doanh thu</h2>
+
+<form method="get" class="row mb-4">
+    <div class="col-md-3">
+        <label>Từ ngày</label>
+        <input type="date" name="fromDate"
+               value="@ViewBag.FromDate?.ToString("yyyy-MM-dd")"
+               class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label>Đến ngày</label>
+        <input type="date" name="toDate"
+               value="@ViewBag.ToDate?.ToString("yyyy-MM-dd")"
+               class="form-control" />
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-primary w-100">Lọc</button>
+    </div>
+</form>
+
+<div class="alert alert-success">
+    <strong>Tổng doanh thu:</strong>
+    @ViewBag.TotalRevenue.ToString("N0") đ
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Ngày mua</th>
+            <th>Tổng tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>#@o.OrderId</td>
+                <td>@o.Customer.FullName</td>
+                <td>@o.OrderDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@o.Total.ToString("N0") đ</td>
+            </tr>
+        }
+    </tbody>
+</table>

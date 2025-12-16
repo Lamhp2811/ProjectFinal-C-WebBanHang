@@ -1,0 +1,32 @@
+﻿<h2 class="mb-3">Đăng nhập</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Error"]
+    </div>
+}
+
+
+<form method="post" class="w-50">
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input name="email" type="email" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Mật khẩu</label>
+        <input name="password" type="password" class="form-control" required />
+    </div>
+
+    <p class="text-danger">@ViewBag.Error</p>
+
+    <button class="btn btn-success">Đăng nhập</button>
+    <a href="/Customer/Register" class="btn btn-link">Đăng ký</a>
+    <a href="/ForgotPassword" class="btn btn-link">
+        Quên mật khẩu?
+    </a>
+
+
+</form>

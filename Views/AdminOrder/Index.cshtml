@@ -1,0 +1,33 @@
+﻿@model List<WebShop.Models.Order>
+
+<h2>Quản lý đơn hàng</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Khách hàng</th>
+            <th>Ngày mua</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>#@o.OrderId</td>
+                <td>@o.Customer.FullName</td>
+                <td>@o.OrderDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@o.Total.ToString("N0") đ</td>
+                <td>@o.Status</td>
+                <td>
+                    <a href="/AdminOrder/Detail/@o.OrderId" class="btn btn-sm btn-primary">
+                        Xem
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,39 @@
+﻿@model List<WebShop.Models.Order>
+
+<h2>Lịch sử mua hàng</h2>
+
+@if (!Model.Any())
+{
+    <p>Bạn chưa có đơn hàng nào.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày mua</th>
+                <th>Tổng tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>#@o.OrderId</td>
+                    <td>
+                        @(o.OrderDate?.ToString("dd/MM/yyyy HH:mm") ?? "")
+                    </td>
+
+                    <td>@o.Total.ToString("N0") đ</td>
+                    <td>
+                        <a href="/OrderHistory/Detail/@o.OrderId" class="btn btn-sm btn-primary">
+                            Xem chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

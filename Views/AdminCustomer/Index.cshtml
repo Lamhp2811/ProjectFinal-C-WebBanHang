@@ -1,0 +1,54 @@
+﻿@model List<WebShop.Models.Customer>
+
+<h2>Quản lý khách hàng</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>SĐT</th>
+            <th>Vai trò</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CustomerId</td>
+                <td>@c.FullName</td>
+                <td>@c.Email</td>
+                <td>@c.Phone</td>
+                <td>@c.Role</td>
+                <td>
+                    @if (c.IsActive)
+                    {
+                        <span class="badge bg-success">Hoạt động</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Bị khoá</span>
+                    }
+                </td>
+                <td>
+                    <a href="/AdminCustomer/Detail/@c.CustomerId"
+                       class="btn btn-sm btn-info">
+                        Chi tiết
+                    </a>
+
+                    @if (c.Role != "Admin")
+                    {
+                        <a href="/AdminCustomer/ToggleStatus/@c.CustomerId"
+                           class="btn btn-sm btn-warning"
+                           onclick="return confirm('Đổi trạng thái tài khoản?')">
+                            @(c.IsActive ? "Khoá" : "Mở")
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

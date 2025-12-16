@@ -1,0 +1,36 @@
+﻿@model List<WebShop.Models.CartItem>
+
+<h2>Thanh toán</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Tổng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.Price.ToString("N0") đ</td>
+                <td>@item.Quantity</td>
+                <td>@item.Total.ToString("N0") đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4 class="text-end">
+    Tổng tiền: <strong>@Model.Sum(x => x.Total).ToString("N0") đ</strong>
+</h4>
+
+<form method="post" action="/Checkout/PlaceOrder">
+    <button class="btn btn-success">
+        Xác nhận thanh toán (COD)
+    </button>
+    <a href="/Cart/Index" class="btn btn-secondary">Quay lại giỏ hàng</a>
+</form>

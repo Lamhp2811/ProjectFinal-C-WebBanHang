@@ -1,0 +1,13 @@
+﻿<h2>Quên mật khẩu</h2>
+
+<form method="post" class="w-50">
+    <div class="mb-3">
+        <label>Email</label>
+        <input name="email" type="email" class="form-control" required />
+    </div>
+
+    <p class="text-danger">@ViewBag.Error</p>
+
+    <button class="btn btn-primary">Gửi OTP</button>
+    <a href="/Customer/Login" class="btn btn-secondary">Quay lại</a>
+</form>

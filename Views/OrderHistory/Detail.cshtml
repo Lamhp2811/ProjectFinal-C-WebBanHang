@@ -1,0 +1,42 @@
+﻿@model List<WebShop.Models.OrderItem>
+
+@{
+    var order = ViewBag.Order as WebShop.Models.Order;
+}
+
+<h2>Chi tiết đơn hàng #@order!.OrderId</h2>
+
+<p>
+    <strong>Ngày mua:</strong>
+    @(order.OrderDate?.ToString("dd/MM/yyyy HH:mm") ?? "") <br />
+
+    <strong>Tổng tiền:</strong>
+    @order.Total.ToString("N0") đ
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Tổng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Product.ProductName</td>
+                <td>@item.Price.ToString("N0") đ</td>
+                <td>@item.Quantity</td>
+                <td>@((item.Price * item.Quantity).ToString("N0")) đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/OrderHistory/Index" class="btn btn-secondary">
+    Quay lại
+</a>

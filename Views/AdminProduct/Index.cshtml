@@ -1,0 +1,53 @@
+﻿@model List<WebShop.Models.Product>
+
+<h2>Quản lý sản phẩm</h2>
+
+<a href="/AdminProduct/Create" class="btn btn-primary mb-3">
+    + Thêm sản phẩm
+</a>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Ảnh</th>
+            <th>Tên</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.ProductId</td>
+                <td>
+                    <img src="@p.ImageUrl" width="60" />
+                </td>
+                <td>@p.ProductName</td>
+                <td>@p.Category?.CategoryName</td>
+                <td>@p.Price.ToString("N0") đ</td>
+                <td>
+                    @if (p.IsActive)
+                    {
+                        <span class="badge bg-success">Đang bán</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Ngừng bán</span>
+                    }
+                </td>
+                <td>
+                    <a href="/AdminProduct/Edit/@p.ProductId" class="btn btn-sm btn-warning">Sửa</a>
+                    <a href="/AdminProduct/ToggleStatus/@p.ProductId"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Đổi trạng thái sản phẩm?')">
+                        @(p.IsActive ? "Ngừng bán" : "Kích hoạt")
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,68 @@
+﻿@model List<WebShop.Models.CartItem>
+
+<h2>Giỏ hàng</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+
+@if (!Model.Any())
+{
+    <p>Giỏ hàng trống.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Ảnh</th>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Tổng</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="@item.ImageUrl" width="80" />
+                    </td>
+                    <td>@item.ProductName</td>
+                    <td>@item.Price.ToString("N0") đ</td>
+                    <td>
+                        <form method="post" action="/Cart/Update">
+                            <input type="hidden" name="id" value="@item.ProductId" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="1" />
+                            <button class="btn btn-sm btn-primary">Cập nhật</button>
+                        </form>
+                    </td>
+                    <td>@item.Total.ToString("N0") đ</td>
+                    <td>
+                        <a href="/Cart/Remove/@item.ProductId" class="btn btn-danger btn-sm">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4 class="text-end">
+        Tổng tiền:
+        @Model.Sum(x => x.Total).ToString("N0") đ
+    </h4>
+
+    <a href="/Checkout/Index" class="btn btn-success">
+        Thanh toán
+    </a>
+
+
+    <a href="/Home/Index" class="btn btn-secondary">Tiếp tục mua</a>
+}

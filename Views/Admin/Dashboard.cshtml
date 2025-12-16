@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+
+    <!-- QUẢN LÝ SẢN PHẨM -->
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Quản lý sản phẩm</h5>
+                <a asp-controller="AdminProduct"
+                   asp-action="Index"
+                   class="btn btn-light btn-sm">
+                    Xem
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUẢN LÝ ĐƠN HÀNG -->
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Quản lý đơn hàng</h5>
+                <a asp-controller="AdminOrder"
+                   asp-action="Index"
+                   class="btn btn-light btn-sm">
+                    Xem
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUẢN LÝ KHÁCH HÀNG -->
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Khách hàng</h5>
+                <a asp-controller="AdminCustomer"
+                   asp-action="Index"
+                   class="btn btn-light btn-sm">
+                    Xem
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- QUẢN LÝ DOANH THU -->
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5>Doanh thu</h5>
+                <a href="/AdminRevenue" class="btn btn-light btn-sm">Xem</a>
+            </div>
+        </div>
+    </div>
+
+
+</div>

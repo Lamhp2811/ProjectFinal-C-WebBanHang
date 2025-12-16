@@ -1,0 +1,36 @@
+﻿@model WebShop.Models.Customer
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<h2>Hồ sơ cá nhân</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<hr />
+
+<form method="post" asp-action="Update" class="w-50">
+
+    <div class="mb-3">
+        <label>Họ và tên</label>
+        <input name="fullName" value="@Model.FullName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input value="@Model.Email" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label>Số điện thoại</label>
+        <input name="phone" value="@Model.Phone" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Cập nhật thông tin</button>
+    <a asp-action="ChangePassword" class="btn btn-outline-warning ms-2">
+        Đổi mật khẩu
+    </a>
+</form>
