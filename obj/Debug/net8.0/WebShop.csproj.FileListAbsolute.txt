@@ -344,3 +344,4 @@ C:\Users\Admin\source\repos\WebShop\WebShop\WebShop\obj\Debug\net8.0\refint\WebS
 C:\Users\Admin\source\repos\WebShop\WebShop\WebShop\obj\Debug\net8.0\WebShop.pdb
 C:\Users\Admin\source\repos\WebShop\WebShop\WebShop\obj\Debug\net8.0\WebShop.genruntimeconfig.cache
 C:\Users\Admin\source\repos\WebShop\WebShop\WebShop\obj\Debug\net8.0\ref\WebShop.dll
+C:\Users\Admin\source\repos\WebShop\WebShop\WebShop\obj\Debug\net8.0\WebShop.sourcelink.json

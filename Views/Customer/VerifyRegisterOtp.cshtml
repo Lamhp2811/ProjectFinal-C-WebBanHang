@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Xác thực Email";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0">Xác thực Email</h4>
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted text-center">
+                    Vui lòng nhập mã OTP đã được gửi về email của bạn.
+                </p>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <form method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label">Mã OTP</label>
+                        <input name="otp"
+                               class="form-control text-center"
+                               placeholder="Nhập mã OTP"
+                               required />
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-success">
+                            Xác nhận
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
