@@ -2,18 +2,60 @@
 
 <h2>Quản lý khách hàng</h2>
 
+<form method="get" class="row mb-4">
+
+    <div class="col-md-3">
+        <label>Họ tên</label>
+        <input type="text" name="searchName" value="@ViewBag.SearchName" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label>Email</label>
+        <input type="text" name="email" value="@ViewBag.Email" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label>Vai trò</label>
+        <select name="role" class="form-control">
+            <option value="">-- Tất cả --</option>
+
+            @foreach (var r in ViewBag.RoleList)
+            {
+                <option value="@r" selected="@(ViewBag.Role == r)">
+                    @r
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label>Trạng thái</label>
+        <select name="isActive" class="form-control">
+            <option value="">-- Tất cả --</option>
+            <option value="true" selected="@(ViewBag.IsActive == true)">Hoạt động</option>
+            <option value="false" selected="@(ViewBag.IsActive == false)">Bị khóa</option>
+        </select>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100">Lọc</button>
+    </div>
+
+</form>
+
 <table class="table table-bordered">
-    <thead class="table-dark">
+    <thead>
         <tr>
             <th>ID</th>
             <th>Họ tên</th>
             <th>Email</th>
-            <th>SĐT</th>
+            <th>Điện thoại</th>
             <th>Vai trò</th>
             <th>Trạng thái</th>
             <th>Hành động</th>
         </tr>
     </thead>
+
     <tbody>
         @foreach (var c in Model)
         {
@@ -30,21 +72,25 @@
                     }
                     else
                     {
-                        <span class="badge bg-danger">Bị khoá</span>
+                        <span class="badge bg-danger">Bị khóa</span>
                     }
                 </td>
+
                 <td>
-                    <a href="/AdminCustomer/Detail/@c.CustomerId"
-                       class="btn btn-sm btn-info">
-                        Chi tiết
+                    <a asp-controller="AdminCustomer"
+                       asp-action="Detail"
+                       asp-route-id="@c.CustomerId"
+                       class="btn btn-sm btn-primary">
+                        Xem
                     </a>
 
                     @if (c.Role != "Admin")
                     {
-                        <a href="/AdminCustomer/ToggleStatus/@c.CustomerId"
-                           class="btn btn-sm btn-warning"
-                           onclick="return confirm('Đổi trạng thái tài khoản?')">
-                            @(c.IsActive ? "Khoá" : "Mở")
+                        <a asp-controller="AdminCustomer"
+                           asp-action="ToggleStatus"
+                           asp-route-id="@c.CustomerId"
+                           class="btn btn-sm btn-warning">
+                            @(c.IsActive ? "Khóa" : "Mở khóa")
                         </a>
                     }
                 </td>
@@ -52,3 +98,25 @@
         }
     </tbody>
 </table>
+
+<nav>
+    <ul class="pagination">
+
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(i == ViewBag.Page ? "active" : "")">
+                <a class="page-link"
+                   href="@Url.Action("Index", new {
+                       page = i,
+                       searchName = ViewBag.SearchName,
+                       email = ViewBag.Email,
+                       role = ViewBag.Role,
+                       isActive = ViewBag.IsActive
+                   })">
+                    @i
+                </a>
+            </li>
+        }
+
+    </ul>
+</nav>

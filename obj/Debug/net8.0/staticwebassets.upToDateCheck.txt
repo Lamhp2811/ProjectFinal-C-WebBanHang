@@ -3,6 +3,8 @@ wwwroot\favicon.ico
 wwwroot\img\5bdaefd2-2ca9-40a4-8d69-2cf1bdf0d8c5.jpg
 wwwroot\img\ac9ec26d-6a0b-46aa-a6e3-8ea698621a21.jpg
 wwwroot\img\asus-f15.jpg
+wwwroot\img\d3d3efc0-f16f-4fdf-b3b3-6c55dd9a043d.jpg
+wwwroot\img\eaba4ea9-fa6f-492e-9311-ea320cbcff6f.jpg
 wwwroot\img\iphone15.jpg
 wwwroot\img\mbp-m3.jpg
 wwwroot\img\s24ultra.jpg

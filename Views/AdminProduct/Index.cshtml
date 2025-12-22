@@ -2,6 +2,52 @@
 
 <h2>Quản lý sản phẩm</h2>
 
+<form method="get" class="row mb-4">
+
+    <div class="col-md-3">
+        <label>Tên sản phẩm</label>
+        <input name="searchName" value="@ViewBag.SearchName" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label>Danh mục</label>
+        <select name="categoryId" class="form-control">
+            <option value="">-- Tất cả --</option>
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.CategoryId" selected="@(ViewBag.CategoryId == c.CategoryId)">
+                    @c.CategoryName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label>Giá từ</label>
+        <input type="number" name="minPrice" value="@ViewBag.MinPrice" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label>Đến</label>
+        <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label>Trạng thái</label>
+        <select name="isActive" class="form-control">
+            <option value="">-- Tất cả --</option>
+            <option value="true" selected="@(ViewBag.IsActive == true)">Đang bán</option>
+            <option value="false" selected="@(ViewBag.IsActive == false)">Ngừng bán</option>
+        </select>
+    </div>
+
+    <div class="col-md-1 d-flex align-items-end">
+        <button class="btn btn-primary w-100">Lọc</button>
+    </div>
+
+</form>
+
+
 <a href="/AdminProduct/Create" class="btn btn-primary mb-3">
     + Thêm sản phẩm
 </a>
@@ -51,3 +97,26 @@
         }
     </tbody>
 </table>
+
+<nav>
+    <ul class="pagination">
+
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(i == ViewBag.Page ? "active" : "")">
+                <a class="page-link" href="@Url.Action("Index", new {
+                    page = i,
+                    searchName = ViewBag.SearchName,
+                    categoryId = ViewBag.CategoryId,
+                    minPrice = ViewBag.MinPrice,
+                    maxPrice = ViewBag.MaxPrice,
+                    isActive = ViewBag.IsActive
+                })">
+                    @i
+                </a>
+            </li>
+        }
+
+    </ul>
+</nav>
+

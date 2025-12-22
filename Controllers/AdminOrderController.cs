@@ -18,21 +18,73 @@ namespace WebShop.Controllers
             return HttpContext.Session.GetString("Role") == "Admin";
         }
 
-        // Danh sách đơn hàng
-        public IActionResult Index()
+        // ===================== LIST + FILTER + PAGING =====================
+        public IActionResult Index(
+            string? searchName,
+            DateTime? dateFrom,
+            DateTime? dateTo,
+            string? status,
+            int page = 1)
         {
             if (!IsAdmin())
                 return RedirectToAction("Login", "Customer");
 
-            var orders = _db.Orders
+            int pageSize = 5;
+
+            var query = _db.Orders
                 .Include(o => o.Customer)
+                .AsQueryable();
+
+            // Search customer name
+            if (!string.IsNullOrEmpty(searchName))
+            {
+                query = query.Where(o => o.Customer.FullName.Contains(searchName));
+            }
+
+            // Date from
+            if (dateFrom.HasValue)
+            {
+                query = query.Where(o => o.OrderDate >= dateFrom.Value);
+            }
+
+            // Date to (add 1 day to include full day)
+            if (dateTo.HasValue)
+            {
+                var endDate = dateTo.Value.AddDays(1);
+                query = query.Where(o => o.OrderDate < endDate);
+            }
+
+            // Filter status
+            if (!string.IsNullOrEmpty(status))
+            {
+                query = query.Where(o => o.Status == status);
+            }
+
+            // Total records after filter
+            int totalItems = query.Count();
+
+            // Paging
+            var orders = query
                 .OrderByDescending(o => o.OrderDate)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToList();
+
+            // Send filter values back to view
+            ViewBag.SearchName = searchName;
+            ViewBag.DateFrom = dateFrom?.ToString("yyyy-MM-dd");
+            ViewBag.DateTo = dateTo?.ToString("yyyy-MM-dd");
+            ViewBag.Status = status;
+
+            ViewBag.Page = page;
+            ViewBag.TotalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+            ViewBag.StatusList = new List<string> { "Pending", "Completed", "Canceled" };
 
             return View(orders);
         }
 
-        // Chi tiết đơn hàng
+        // ===================== ORDER DETAIL =====================
         public IActionResult Detail(int id)
         {
             if (!IsAdmin())
@@ -53,7 +105,7 @@ namespace WebShop.Controllers
             return View(items);
         }
 
-        // Cập nhật trạng thái
+        // ===================== UPDATE STATUS =====================
         [HttpPost]
         public IActionResult UpdateStatus(int orderId, string status)
         {

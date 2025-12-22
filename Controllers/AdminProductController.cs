@@ -20,17 +20,66 @@ namespace WebShop.Controllers
         }
 
         // ================= LIST =================
-        public IActionResult Index()
+        public IActionResult Index(
+    string? searchName,
+    int? categoryId,
+    decimal? minPrice,
+    decimal? maxPrice,
+    bool? isActive,
+    int page = 1)
         {
             if (!IsAdmin()) return RedirectToAction("Login", "Customer");
 
-            var products = _db.Products
-                .Include(p => p.Category)
+            int pageSize = 5;
+
+            var query = _db.Products
+                           .Include(p => p.Category)
+                           .AsQueryable();
+
+            // SEARCH BY NAME
+            if (!string.IsNullOrEmpty(searchName))
+                query = query.Where(p => p.ProductName.Contains(searchName));
+
+            // FILTER CATEGORY
+            if (categoryId.HasValue && categoryId > 0)
+                query = query.Where(p => p.CategoryId == categoryId);
+
+            // FILTER PRICE RANGE
+            if (minPrice.HasValue)
+                query = query.Where(p => p.Price >= minPrice);
+
+            if (maxPrice.HasValue)
+                query = query.Where(p => p.Price <= maxPrice);
+
+            // FILTER STATUS
+            if (isActive.HasValue)
+                query = query.Where(p => p.IsActive == isActive.Value);
+
+            // PAGING
+            int totalItems = query.Count();
+
+            var products = query
                 .OrderByDescending(p => p.ProductId)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToList();
+
+            // SEND FILTERS BACK TO VIEW
+            ViewBag.SearchName = searchName;
+            ViewBag.CategoryId = categoryId;
+            ViewBag.MinPrice = minPrice;
+            ViewBag.MaxPrice = maxPrice;
+            ViewBag.IsActive = isActive;
+
+            // PAGING INFO
+            ViewBag.Page = page;
+            ViewBag.TotalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+            ViewBag.Categories = _db.Categories.ToList();
 
             return View(products);
         }
+
 
         // ================= CREATE =================
         public IActionResult Create()

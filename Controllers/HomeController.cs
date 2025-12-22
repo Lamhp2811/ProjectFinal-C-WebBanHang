@@ -14,7 +14,7 @@ namespace WebShop.Controllers
         }
 
         // Trang chủ + tìm kiếm theo tên và danh mục
-        public IActionResult Index(string keyword, int categoryId, int page = 1, int pageSize = 6)
+        public IActionResult Index(string keyword, int categoryId, int page = 1, int pageSize = 5)
         {
             // Query cơ bản
             var query = _db.Products
@@ -54,7 +54,7 @@ namespace WebShop.Controllers
             ViewBag.CategoryId = categoryId;
 
             // Trả về danh sách sản phẩm sau khi lọc
-            return View(query.ToList());
+            return View(products);
         }
     }
 }

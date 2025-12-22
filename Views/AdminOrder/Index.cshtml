@@ -2,6 +2,43 @@
 
 <h2>Quản lý đơn hàng</h2>
 
+<form method="get" class="row mb-4">
+
+    <div class="col-md-3">
+        <label>Tên khách hàng</label>
+        <input type="text" name="searchName" value="@ViewBag.SearchName" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label>Từ ngày</label>
+        <input type="date" name="dateFrom" value="@ViewBag.DateFrom" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label>Đến ngày</label>
+        <input type="date" name="dateTo" value="@ViewBag.DateTo" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label>Trạng thái</label>
+        <select name="status" class="form-control">
+            <option value="">-- Tất cả --</option>
+
+            @foreach (var s in ViewBag.StatusList)
+            {
+                <option value="@s" selected="@(ViewBag.Status == s)">
+                    @s
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100">Lọc</button>
+    </div>
+
+</form>
+
 <table class="table table-bordered">
     <thead>
         <tr>
@@ -23,7 +60,10 @@
                 <td>@o.Total.ToString("N0") đ</td>
                 <td>@o.Status</td>
                 <td>
-                    <a href="/AdminOrder/Detail/@o.OrderId" class="btn btn-sm btn-primary">
+                    <a asp-controller="AdminOrder"
+                       asp-action="Detail"
+                       asp-route-id="@o.OrderId"
+                       class="btn btn-sm btn-primary">
                         Xem
                     </a>
                 </td>
@@ -31,3 +71,25 @@
         }
     </tbody>
 </table>
+
+<nav>
+    <ul class="pagination">
+
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(i == ViewBag.Page ? "active" : "")">
+                <a class="page-link"
+                   href="@Url.Action("Index", new {
+                       page = i,
+                       searchName = ViewBag.SearchName,
+                       dateFrom = ViewBag.DateFrom,
+                       dateTo = ViewBag.DateTo,
+                       status = ViewBag.Status
+                   })">
+                    @i
+                </a>
+            </li>
+        }
+
+    </ul>
+</nav>
